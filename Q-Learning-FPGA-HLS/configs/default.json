@@ -1,0 +1,44 @@
+{
+  "data": {
+    "path": "data/raw/hlsyn_design_space_plot_data.csv",
+    "test_fraction": 0.3,
+    "max_latency_factor": 10.0,
+    "n_buckets": 4,
+    "budget_quantile": 0.9,
+    "seed": 42
+  },
+  "reward": {
+    "latency": 1.0,
+    "lut": 0.15,
+    "ff": 0.10,
+    "bram": 0.10,
+    "dsp": 0.10,
+    "constraint_penalty": 2.0,
+    "step_cost": 0.005,
+    "invalid_action_penalty": 0.5,
+    "revisit_penalty": 0.05,
+    "novelty_bonus": 0.02
+  },
+  "agent": {
+    "alpha": 0.1,
+    "gamma": 0.9,
+    "epsilon_start": 1.0,
+    "epsilon_min": 0.05,
+    "epsilon_decay": 0.999,
+    "episodes": 4000,
+    "max_steps": 12,
+    "eval_episodes": 25,
+    "seed": 7
+  },
+  "archetype": {
+    "n_archetypes": 8,
+    "episodes": 3000,
+    "eval_episodes": 20,
+    "seed": 1
+  },
+  "output": {
+    "tables": "results/tables",
+    "figures": "results/figures",
+    "model": "results/q_table.json"
+  }
+}
