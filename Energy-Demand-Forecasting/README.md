@@ -30,13 +30,6 @@ data/                             daily and hourly demand CSVs
 results/                          metric tables and figures
 ```
 
-## How to run
-
-```bash
-pip install pandas numpy scipy scikit-learn statsmodels matplotlib
-jupyter notebook energy_demand_forecasting.ipynb
-```
-
 ## About the data
 
 The demand series is **synthetic**. It is generated inside the notebook to look

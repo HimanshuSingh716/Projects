@@ -10,32 +10,22 @@ designs.
 
 ## What the project does
 
-- **Experiment A:** treats each measured design as a state and lets the agent
-  move to neighbouring designs that differ in one HLS knob. Compared against
-  random design, random walk, greedy walk and an exhaustive oracle.
-- **Experiment B:** groups designs into 8 "archetypes" based on their loop
-  directives and lets the agent pick an archetype for each benchmark.
+Each measured design is treated as a state, and the agent can move to
+neighbouring designs that differ in one HLS knob (PARA, PIPE or TILE). It is
+compared against a random design, a random walk, a greedy walk and an
+exhaustive oracle, on benchmarks that were never seen during training.
 
 ## Results
 
-The main result is a negative one, which I kept in the report/write-up:
+The main result is a negative one:
 
-- In Experiment A a random walk does better than tabular Q-learning.
-- In Experiment B Q-learning is slightly better than random, but the difference
-  is not statistically significant.
+- A random walk does better than tabular Q-learning.
+- The gap is small but the bootstrap confidence interval stays above zero, so
+  the result is not just noise.
 
 The numbers are in `results/tables/` (for example
 `confidence_intervals.csv` for the bootstrap confidence intervals) and the
 plots are in `results/figures/`.
-
-## How to run
-
-```bash
-python3 -m pip install -r requirements.txt
-
-python -m src.train     # runs both experiments and writes files to results/
-python -m pytest -q     # runs the unit tests
-```
 
 ## Files
 
@@ -58,7 +48,7 @@ Wei et al., ASAP 2023). After cleaning I use 3,820 designs from 28 benchmarks.
 
 - Latency is in clock cycles, not seconds, because the main csv has no clock
   frequency column.
-- The state in Experiment A is a coarse bucket of the metrics, so different
-  designs can end up in the same state.
+- The state is a coarse bucket of the metrics, so different designs can end up
+  in the same state.
 - The oracle only works because every benchmark has a few hundred measured
   points.

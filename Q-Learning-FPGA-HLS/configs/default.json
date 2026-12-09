@@ -30,12 +30,6 @@
     "eval_episodes": 25,
     "seed": 7
   },
-  "archetype": {
-    "n_archetypes": 8,
-    "episodes": 3000,
-    "eval_episodes": 20,
-    "seed": 1
-  },
   "output": {
     "tables": "results/tables",
     "figures": "results/figures",

@@ -139,7 +139,6 @@ def paired_bootstrap_ci(
 
 def confidence_intervals(
     experiment_a: pd.DataFrame,
-    experiment_b: pd.DataFrame | None = None,
     n_boot: int = 10000,
     seed: int = 0,
 ) -> pd.DataFrame:
@@ -178,32 +177,6 @@ def confidence_intervals(
                 "ci_high": high,
             }
         )
-    if experiment_b is not None and not experiment_b.empty:
-        for method in sorted(experiment_b["method"].unique()):
-            low, high = cluster_bootstrap_ci(experiment_b, method, n_boot=n_boot, seed=seed)
-            rows.append(
-                {
-                    "experiment": "B",
-                    "quantity": f"mean regret [{method}]",
-                    "estimate": float(experiment_b.loc[experiment_b["method"] == method, "regret"].mean()),
-                    "ci_low": low,
-                    "ci_high": high,
-                }
-            )
-        available_b = set(experiment_b["method"].unique())
-        if {"q_learning", "random_archetype"}.issubset(available_b):
-            estimate, low, high = paired_bootstrap_ci(
-                experiment_b, "q_learning", "random_archetype", n_boot=n_boot, seed=seed + 9
-            )
-            rows.append(
-                {
-                    "experiment": "B",
-                    "quantity": "regret difference [q_learning - random_archetype]",
-                    "estimate": estimate,
-                    "ci_low": low,
-                    "ci_high": high,
-                }
-            )
     return pd.DataFrame(rows)
 
 
